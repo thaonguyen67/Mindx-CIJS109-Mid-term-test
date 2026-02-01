@@ -1,0 +1,221 @@
+:root {
+  --bg: #0f1720;
+  --muted: #9aa3a8;
+  --accent: #4f6cff;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+  background: var(--bg);
+  color: #e6eef3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.site-header {
+  padding: 18px 0;
+  margin-bottom: 12px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Make each direct child of header-inner take equal space */
+.header-inner > * {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.nav-item a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem; /* match search placeholder size */
+}
+
+.search {
+  justify-content: flex-end;
+}
+
+/* unify font-size in the main search rule below */
+
+.site-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.search input {
+  background: #9ca3af; /* mid-grey */
+  border: 1px solid rgba(15, 20, 25, 0.12);
+  padding: 10px 16px;
+  border-radius: 24px;
+  color: #0f1720; /* dark text for contrast */
+  min-width: 240px;
+  outline: none;
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.search input::placeholder {
+  color: #6b7280;
+  font-size: inherit;
+}
+
+.search input:focus {
+  box-shadow: 0 0 0 4px rgba(79, 108, 255, 0.12);
+  border-color: var(--accent);
+}
+
+/* Hero */
+.explore h2,
+.explore h3 {
+  margin: 0;
+}
+
+.explore {
+  margin-bottom: 28px;
+}
+
+.explore .muted {
+  color: var(--muted);
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
+
+.hero {
+  height: 320px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 18px rgba(2, 6, 23, 0.6);
+}
+
+.hero-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 10, 12, 0.85),
+    rgba(8, 10, 12, 0.2)
+  );
+  padding: 36px 36px 16px 36px; /* extra bottom padding for bottom alignment */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* align to bottom */
+  align-items: flex-start; /* left align content */
+  gap: 12px;
+}
+
+.hero-title {
+  font-size: 2rem;
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-desc {
+  color: #ffffff; /* changed to white per request */
+  max-width: 70%;
+  line-height: 1.4;
+}
+
+/* New Release */
+.new-release {
+  margin-top: 28px;
+}
+
+.new-release h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.5rem; /* increased size */
+  color: #ffffff; /* make title white */
+  font-weight: 700;
+}
+
+.cards-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.card {
+  width: 160px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(0, 0, 0, 0.15)
+  );
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+  flex: 0 0 auto;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.6);
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 10px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.35));
+  text-align: center; /* center caption content */
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem; /* match card-title */
+  font-weight: 700;
+  margin: 0 auto 8px auto; /* center within card-info */
+}
+
+.card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center; /* ensure title centers */
+}
